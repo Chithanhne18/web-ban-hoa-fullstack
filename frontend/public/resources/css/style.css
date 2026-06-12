@@ -1,0 +1,252 @@
+@charset "UTF-8";
+/* --- Bật tính năng cuộn mượt mà khi bấm menu --- */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px; 
+}
+
+/* --- Trang trí cho các tiêu đề BÓ HOA HỒNG, BÓ HOA BABY --- */
+.section-heading {
+    color: #567d54; 
+    margin-top: 50px;
+    margin-bottom: 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* --- BIẾN CHUNG --- */
+:root {
+    --primary-green: #567d54; 
+    --menu-text: #666;
+    --transition-speed: 0.3s; /* Note: Tạo biến để quản lý tốc độ hiệu ứng nhanh/chậm */
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif; /* Note: Dùng Segoe UI nhìn chữ sẽ mượt hơn trên Windows */
+    margin: 0;
+    padding: 0;
+    background-color: #fcfcfc;
+}
+
+/* --- 1. HEADER & SEARCH --- */
+.search-bar .form-control:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.2rem rgba(86, 125, 84, 0.25); /* Note: Hiệu ứng khi click vào ô tìm kiếm */
+}
+
+.social-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #ddd;
+    color: var(--primary-green);
+    text-decoration: none;
+    margin-left: 5px;
+    font-size: 14px;
+    transition: var(--transition-speed);
+}
+.social-box:hover {
+    background-color: var(--primary-green);
+    color: white;
+    transform: translateY(-3px); /* Note: Rê chuột vào icon sẽ hơi nhấc lên nhẹ */
+}
+
+/* --- 2. MENU NAVIGATION --- */
+.custom-nav .nav-link {
+    color: var(--menu-text);
+    font-weight: 500;
+    font-size: 14px;
+    text-transform: uppercase;
+    transition: var(--transition-speed);
+}
+.custom-nav .nav-link:hover {
+    color: var(--primary-green);
+}
+
+/* --- 4. PRODUCT SECTION --- */
+
+.card {
+    border: none !important;
+    border-radius: 15px; /* Bo góc mềm mại như ảnh mẫu */
+    overflow: hidden;
+    background: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    padding: 15px; /* Khoảng cách từ viền vào trong */
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Nhấc nhẹ lên khi hover */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+/* Container chứa ảnh để đảm bảo ảnh không bị méo */
+.img-container {
+    width: 100%;
+    height: 220px; /* Độ cao vừa phải cho thẻ 5 cột */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-img-top {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Giữ nguyên dáng hoa, không bị mất góc */
+    transition: transform 0.5s ease;
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.1);
+}
+
+/* Tên hoa: Màu xanh theo biến của bạn */
+.product-title {
+    color: var(--primary-green);
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    height: 40px; /* Cố định chiều cao để các thẻ bằng nhau */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Giá tiền */
+.product-price {
+    color: #444;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Nút tròn giống hệt mẫu */
+.btn-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: 0.3s;
+    border: none;
+}
+
+.btn-cart {
+    background-color: var(--primary-green);
+    color: white;
+}
+
+.btn-cart:hover {
+    background-color: #3e5a3c;
+    color: white;
+}
+
+.btn-wishlist {
+    background-color: #fff;
+    color: #ff4d4d;
+    border: 1px solid #eee !important;
+}
+
+.btn-wishlist:hover {
+    background-color: #ff4d4d;
+    color: white;
+    border-color: #ff4d4d !important;
+}
+
+/* CSS để chia 5 cột trên màn hình máy tính  */
+@media (min-width: 992px) {
+    .col-lg-2-4 {
+        flex: 0 0 auto;
+        width: 20%;
+    }
+}
+
+/* --- 5. FLOATING BUTTONS --- */
+.floating-buttons .btn {
+    width: 50px; 
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.floating-buttons .btn:hover {
+    transform: scale(1.1); /* Phóng to nút gọi khi di chuột vào */
+}
+
+/* --- 6. CUSTOM DROPDOWN (HOA THEO LOẠI) --- */
+
+.has-dropdown {
+    position: relative !important; 
+}
+
+/* Ẩn menu con mặc định và định vị nó nổi lên */
+.dropdown-menu-custom {
+    display: none !important; 
+    position: absolute !important; 
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%); /* Căn giữa menu xổ xuống so với chữ cha */
+    background-color: #ffffff;
+    min-width: 180px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15); /* Đổ bóng đậm hơn chút */
+    padding: 10px 0;
+    margin: 0;
+    list-style: none; /* Mất dấu chấm tròn xấu xí */
+    z-index: 9999 !important; /* Nổi bần bật lên trên khung màu xanh lá */
+    border-top: 3px solid var(--primary-green);
+    border-radius: 0 0 5px 5px;
+}
+
+/* Hiển thị ra khi rê chuột */
+.has-dropdown:hover .dropdown-menu-custom {
+    display: block !important;
+}
+
+/* Định dạng các đường link bên trong */
+.dropdown-menu-custom li {
+    padding: 0;
+    margin: 0;
+}
+
+.dropdown-menu-custom li a {
+    display: block;
+    padding: 10px 20px;
+    color: var(--menu-text);
+    text-decoration: none;
+    font-size: 14px;
+    text-transform: none; /* Không viết hoa toàn bộ */
+    text-align: center; /* Căn giữa chữ */
+    transition: var(--transition-speed);
+}
+
+.dropdown-menu-custom li a:hover {
+    background-color: #f1f8f1; /* Nền xanh lá cực nhạt khi hover */
+    color: var(--primary-green);
+}
+
+/* ========================================= */
+/* CSS GHI ĐÈ CHO CHẾ ĐỘ DARK MODE           */
+/* ========================================= */
+[data-bs-theme="dark"] body { background-color: #121212 !important; color: #e0e0e0; }
+[data-bs-theme="dark"] .card, 
+[data-bs-theme="dark"] .dropdown-menu-custom,
+[data-bs-theme="dark"] .dropdown-menu { background: #1e1e1e !important; border: 1px solid #333; }
+[data-bs-theme="dark"] .product-price { color: #bbb !important; }
+[data-bs-theme="dark"] .product-title { color: #81c784 !important; } /* Xanh lá sáng hơn cho nền đen */
+[data-bs-theme="dark"] .section-heading { color: #81c784 !important; }
+[data-bs-theme="dark"] .custom-nav .nav-link { color: #e0e0e0 !important; }
+[data-bs-theme="dark"] .dropdown-menu-custom li a { color: #e0e0e0 !important; }
+[data-bs-theme="dark"] .dropdown-menu-custom li a:hover { background-color: #333 !important; }
+
+/* Nút back toàn cục */
+.btn-back { background: white; color: #567d54; border: 1px solid #567d54; padding: 8px 18px; border-radius: 6px; font-size: 13px; text-decoration: none; font-weight: 600; display: inline-block;}
+.btn-back:hover { background: #f0f5f0; color: #436342; }
